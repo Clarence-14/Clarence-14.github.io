@@ -224,30 +224,56 @@ document.addEventListener('DOMContentLoaded', () => {
         // Real-Time Spotify status via Lanyard WebSocket + REST API
         let lanyardWs = null;
 
+        const pulseDot = document.getElementById('spotifyPulseDot');
+        const volumeLabel = document.getElementById('spotifyVolumeLabel');
+
         const handleLanyardSpotifyData = (spotifyData) => {
             if (!spotifyData) {
                 isLiveSpotify = false;
-                if (statusText) statusText.textContent = 'Offline / Demo';
+                if (titleEl) titleEl.textContent = 'Not Currently Playing';
+                if (artistEl) artistEl.textContent = 'Play a track on Spotify to display live stream';
+                if (albumEl) albumEl.innerHTML = `<i class="fas fa-compact-disc me-1"></i> Spotify Offline`;
+                if (genreEl) genreEl.innerHTML = `<i class="fas fa-pause-circle me-1"></i> Standby Mode`;
+                if (coverEl) coverEl.src = 'assets/img/spotify-cover.png';
+                if (linkEl) linkEl.href = SPOTIFY_PROFILE_URL;
+                if (currentTimeEl) currentTimeEl.textContent = '0:00';
+                if (totalTimeEl) totalTimeEl.textContent = '0:00';
+                if (progressFill) progressFill.style.width = '0%';
+                if (statusText) statusText.textContent = 'Offline';
+                if (equalizer) equalizer.classList.remove('playing');
+                if (vinylDisc) vinylDisc.classList.remove('spinning');
+                if (volumeLabel) volumeLabel.textContent = 'Spotify Offline';
                 return false;
             }
 
             isLiveSpotify = true;
             if (titleEl) titleEl.textContent = spotifyData.song;
             if (artistEl) artistEl.textContent = spotifyData.artist;
-            if (albumEl) albumEl.innerHTML = `<i class="fas fa-compact-disc me-1"></i> ${spotifyData.album}`;
-            if (coverEl) coverEl.src = spotifyData.album_art_url;
-            if (linkEl) linkEl.href = `https://open.spotify.com/track/${spotifyData.track_id}`;
+            if (albumEl) albumEl.innerHTML = `<i class="fas fa-compact-disc me-1"></i> ${spotifyData.album || 'Single'}`;
+            if (coverEl) coverEl.src = spotifyData.album_art_url || 'assets/img/spotify-cover.png';
+            if (linkEl) linkEl.href = spotifyData.track_id ? `https://open.spotify.com/track/${spotifyData.track_id}` : SPOTIFY_PROFILE_URL;
             if (genreEl) genreEl.innerHTML = `<i class="fas fa-signal me-1"></i> Real-Time Live`;
+            if (volumeLabel) volumeLabel.textContent = 'Live Spotify Sync';
 
-            const totalMs = spotifyData.timestamps.end - spotifyData.timestamps.start;
-            const elapsedMs = Date.now() - spotifyData.timestamps.start;
-            const durationSecs = Math.floor(totalMs / 1000);
-            const currentSecs = Math.floor(elapsedMs / 1000);
+            const totalMs = (spotifyData.timestamps && spotifyData.timestamps.end && spotifyData.timestamps.start)
+                ? (spotifyData.timestamps.end - spotifyData.timestamps.start)
+                : 0;
+            const elapsedMs = (spotifyData.timestamps && spotifyData.timestamps.start)
+                ? (Date.now() - spotifyData.timestamps.start)
+                : 0;
 
-            if (totalTimeEl) totalTimeEl.textContent = formatTime(durationSecs);
-            if (currentTimeEl) currentTimeEl.textContent = formatTime(currentSecs);
-            const pct = Math.min(100, Math.max(0, (elapsedMs / totalMs) * 100));
-            if (progressFill) progressFill.style.width = `${pct}%`;
+            if (totalMs > 0) {
+                const durationSecs = Math.floor(totalMs / 1000);
+                const currentSecs = Math.floor(elapsedMs / 1000);
+                if (totalTimeEl) totalTimeEl.textContent = formatTime(durationSecs);
+                if (currentTimeEl) currentTimeEl.textContent = formatTime(currentSecs);
+                const pct = Math.min(100, Math.max(0, (elapsedMs / totalMs) * 100));
+                if (progressFill) progressFill.style.width = `${pct}%`;
+            } else {
+                if (currentTimeEl) currentTimeEl.textContent = 'Live';
+                if (totalTimeEl) totalTimeEl.textContent = 'Stream';
+                if (progressFill) progressFill.style.width = '100%';
+            }
 
             if (statusText) statusText.textContent = 'Live on Spotify';
             if (equalizer) equalizer.classList.add('playing');
@@ -405,9 +431,11 @@ document.addEventListener('DOMContentLoaded', () => {
             });
         }
 
-        // Initialize display and start interval
-        updateTrackDisplay();
-        startPlayback();
+        // Initialize display (only load demo playlist if DISCORD_USER_ID is not provided)
+        if (!DISCORD_USER_ID) {
+            updateTrackDisplay();
+            startPlayback();
+        }
     };
 
     initSpotifyCard();
