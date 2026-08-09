@@ -1013,7 +1013,29 @@ footer.bg-dark {
     transition: transform 0.3s ease;
 }
 
-.spotify-album-wrapper:hover .spotify-cover-img {
+.spotify-cover-placeholder {
+    position: relative;
+    z-index: 2;
+    width: 140px;
+    height: 140px;
+    border-radius: 14px;
+    background: radial-gradient(circle at center, rgba(29, 185, 84, 0.25) 0%, rgba(15, 23, 42, 0.8) 100%);
+    border: 1px solid var(--border-glass);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: var(--shadow-md);
+    transition: transform 0.3s ease;
+}
+
+.spotify-placeholder-icon {
+    font-size: 3.5rem;
+    color: #1DB954;
+    filter: drop-shadow(0 0 10px rgba(29, 185, 84, 0.5));
+}
+
+.spotify-album-wrapper:hover .spotify-cover-img,
+.spotify-album-wrapper:hover .spotify-cover-placeholder {
     transform: scale(1.03);
 }
 

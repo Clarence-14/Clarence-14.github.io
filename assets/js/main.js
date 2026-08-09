@@ -226,15 +226,20 @@ document.addEventListener('DOMContentLoaded', () => {
 
         const pulseDot = document.getElementById('spotifyPulseDot');
         const volumeLabel = document.getElementById('spotifyVolumeLabel');
+        const coverPlaceholder = document.getElementById('spotifyCoverPlaceholder');
 
         const handleLanyardSpotifyData = (spotifyData) => {
             if (!spotifyData) {
                 isLiveSpotify = false;
                 if (titleEl) titleEl.textContent = 'Not Currently Playing';
                 if (artistEl) artistEl.textContent = 'Play a track on Spotify to display live stream';
-                if (albumEl) albumEl.innerHTML = `<i class="fas fa-compact-disc me-1"></i> Spotify Offline`;
-                if (genreEl) genreEl.innerHTML = `<i class="fas fa-pause-circle me-1"></i> Standby Mode`;
-                if (coverEl) coverEl.src = 'assets/img/spotify-cover.png';
+                if (albumEl) albumEl.innerHTML = `<i class="fas fa-compact-disc me-1"></i> Spotify Standby`;
+                if (genreEl) genreEl.innerHTML = `<i class="fas fa-pause-circle me-1"></i> Offline`;
+                if (coverPlaceholder) coverPlaceholder.classList.remove('d-none');
+                if (coverEl) {
+                    coverEl.src = '';
+                    coverEl.classList.add('d-none');
+                }
                 if (linkEl) linkEl.href = SPOTIFY_PROFILE_URL;
                 if (currentTimeEl) currentTimeEl.textContent = '0:00';
                 if (totalTimeEl) totalTimeEl.textContent = '0:00';
@@ -250,7 +255,16 @@ document.addEventListener('DOMContentLoaded', () => {
             if (titleEl) titleEl.textContent = spotifyData.song;
             if (artistEl) artistEl.textContent = spotifyData.artist;
             if (albumEl) albumEl.innerHTML = `<i class="fas fa-compact-disc me-1"></i> ${spotifyData.album || 'Single'}`;
-            if (coverEl) coverEl.src = spotifyData.album_art_url || 'assets/img/spotify-cover.png';
+            
+            if (spotifyData.album_art_url && coverEl) {
+                coverEl.src = spotifyData.album_art_url;
+                coverEl.classList.remove('d-none');
+                if (coverPlaceholder) coverPlaceholder.classList.add('d-none');
+            } else if (coverPlaceholder) {
+                coverPlaceholder.classList.remove('d-none');
+                if (coverEl) coverEl.classList.add('d-none');
+            }
+
             if (linkEl) linkEl.href = spotifyData.track_id ? `https://open.spotify.com/track/${spotifyData.track_id}` : SPOTIFY_PROFILE_URL;
             if (genreEl) genreEl.innerHTML = `<i class="fas fa-signal me-1"></i> Real-Time Live`;
             if (volumeLabel) volumeLabel.textContent = 'Live Spotify Sync';
