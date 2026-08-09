@@ -459,6 +459,11 @@ hr.divider {
     padding-top: 6rem;
     padding-bottom: 6rem;
     position: relative;
+    scroll-margin-top: 72px;
+}
+
+header.masthead {
+    scroll-margin-top: 0;
 }
 
 /* Skill Cards */
