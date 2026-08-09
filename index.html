@@ -319,15 +319,7 @@
                                 <div class="social-subtitle">thisisclarence1@gmail.com</div>
                             </div>
                         </a>
-                        <a href="https://open.spotify.com/user/31cs7gvnspgyjpfrhz2rwxertj7a?si=41d05cad49054bad" target="_blank" class="social-item-link" aria-label="Spotify">
-                            <div class="social-glass-box glass-card">
-                                <div class="icon-container text-success">
-                                    <i class="fab fa-spotify fa-xl"></i>
-                                </div>
-                                <div class="social-title">Spotify</div>
-                                <div class="social-subtitle">Clarence Kinyanjui</div>
-                            </div>
-                        </a>
+
                     </div>
 
                     <div class="glass-card p-4 rounded-4 mt-4 d-flex align-items-center justify-content-center gap-3 max-w-sm mx-auto">
@@ -341,99 +333,6 @@
                         </div>
                     </div>
 
-                    <!-- Spotify Currently Listening Card -->
-                    <div class="row justify-content-center mt-5">
-                        <div class="col-lg-9 col-md-11">
-                            <div class="spotify-card glass-card p-4 rounded-4 position-relative overflow-hidden fade-up">
-                                <!-- Top Bar / Status Header -->
-                                <div class="d-flex align-items-center justify-content-between mb-3 pb-3 spotify-header-border">
-                                    <div class="d-flex align-items-center gap-2">
-                                        <a href="https://open.spotify.com/user/31cs7gvnspgyjpfrhz2rwxertj7a?si=41d05cad49054bad" target="_blank" rel="noopener noreferrer" class="spotify-brand-icon" title="View Clarence's Spotify Profile">
-                                            <i class="fab fa-spotify"></i>
-                                        </a>
-                                        <div>
-                                            <span class="spotify-badge-title fw-bold text-uppercase tracking-wider">Currently Listening</span>
-                                            <a href="https://open.spotify.com/user/31cs7gvnspgyjpfrhz2rwxertj7a?si=41d05cad49054bad" target="_blank" rel="noopener noreferrer" class="spotify-status-tag ms-2 text-decoration-none" id="spotifyStatusText">On Spotify</a>
-                                        </div>
-                                        <span class="spotify-pulse-dot ms-1" id="spotifyPulseDot" title="Live music activity"></span>
-                                    </div>
-                                    <div class="d-flex align-items-center gap-3">
-                                        <a href="https://open.spotify.com/user/31cs7gvnspgyjpfrhz2rwxertj7a?si=41d05cad49054bad" target="_blank" rel="noopener noreferrer" class="btn btn-sm btn-outline-success rounded-pill px-3 fw-semibold spotify-profile-btn d-none d-sm-inline-flex align-items-center gap-1">
-                                            <i class="fab fa-spotify"></i> Profile
-                                        </a>
-                                        <div class="spotify-equalizer" id="spotifyEqualizer" title="Sound Spectrum Visualizer">
-                                            <span class="eq-bar bar-1"></span>
-                                            <span class="eq-bar bar-2"></span>
-                                            <span class="eq-bar bar-3"></span>
-                                            <span class="eq-bar bar-4"></span>
-                                        </div>
-                                    </div>
-                                </div>
-
-                                <!-- Main Player Body -->
-                                <div class="row align-items-center g-4">
-                                     <!-- Vinyl Disc & Album Art -->
-                                     <div class="col-md-4 col-sm-5 text-center">
-                                         <div class="spotify-album-wrapper mx-auto">
-                                             <div class="vinyl-disc" id="vinylDisc">
-                                                 <div class="vinyl-center"></div>
-                                             </div>
-                                             <div class="spotify-cover-placeholder" id="spotifyCoverPlaceholder">
-                                                 <i class="fab fa-spotify spotify-placeholder-icon"></i>
-                                             </div>
-                                             <img src="" alt="Spotify Album Art" id="spotifyCover" class="spotify-cover-img img-fluid d-none">
-                                         </div>
-                                     </div>
-
-                                    <!-- Track Details & Audio Controls -->
-                                    <div class="col-md-8 col-sm-7 text-start">
-                                        <div class="d-flex justify-content-between align-items-start mb-2">
-                                            <div>
-                                                <h3 class="spotify-track-title fw-bold mb-1" id="spotifyTitle">Connecting to Spotify...</h3>
-                                                <p class="spotify-artist-name mb-2" id="spotifyArtist">Checking live stream...</p>
-                                                <div class="d-flex align-items-center gap-2 flex-wrap">
-                                                    <span class="badge spotify-album-badge" id="spotifyAlbum"><i class="fas fa-compact-disc me-1"></i> Live Activity</span>
-                                                    <span class="spotify-genre-tag" id="spotifyGenre"><i class="fas fa-signal me-1"></i> Lanyard Sync</span>
-                                                </div>
-                                            </div>
-                                            <a href="https://open.spotify.com/user/31cs7gvnspgyjpfrhz2rwxertj7a?si=41d05cad49054bad" target="_blank" rel="noopener noreferrer" id="spotifyLink" class="spotify-external-link" title="Open on Spotify">
-                                                <i class="fas fa-external-link-alt"></i>
-                                            </a>
-                                        </div>
-
-                                        <!-- Interactive Progress Scrubber -->
-                                        <div class="spotify-progress-container mt-3 mb-2">
-                                            <div class="spotify-progress-bar" id="spotifyProgressBar" role="progressbar" aria-label="Song Progress">
-                                                <div class="spotify-progress-fill" id="spotifyProgressFill" style="width: 0%;"></div>
-                                            </div>
-                                            <div class="d-flex justify-content-between spotify-time-text mt-1">
-                                                <span id="spotifyCurrentTime">0:00</span>
-                                                <span id="spotifyTotalTime">0:00</span>
-                                            </div>
-                                        </div>
-
-                                        <!-- Track Controls / Status Info -->
-                                        <div class="d-flex align-items-center justify-content-between mt-3">
-                                            <div class="d-flex align-items-center gap-2">
-                                                <button class="spotify-ctrl-btn" id="spotifyPrevBtn" title="Previous Track" aria-label="Previous Track">
-                                                    <i class="fas fa-step-backward"></i>
-                                                </button>
-                                                <button class="spotify-ctrl-btn spotify-play-btn" id="spotifyPlayBtn" title="Play / Pause" aria-label="Play / Pause">
-                                                    <i class="fas fa-play" id="spotifyPlayIcon"></i>
-                                                </button>
-                                                <button class="spotify-ctrl-btn" id="spotifyNextBtn" title="Next Track" aria-label="Next Track">
-                                                    <i class="fas fa-step-forward"></i>
-                                                </button>
-                                            </div>
-                                            <div class="spotify-volume-indicator text-muted small d-none d-sm-flex align-items-center gap-1">
-                                                <i class="fab fa-spotify text-success me-1"></i> <span id="spotifyVolumeLabel">Live Spotify Stream</span>
-                                            </div>
-                                        </div>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
                 </div>
             </div>
         </div>
