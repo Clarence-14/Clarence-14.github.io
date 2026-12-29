@@ -1114,3 +1114,35 @@ footer.bg-dark {
         animation: none !important;
     }
 }
+
+/* Mobile Responsiveness for New Sections */
+@media (max-width: 576px) {
+    .timeline {
+        padding-left: 1.15rem;
+    }
+
+    .timeline-item {
+        padding: 1rem 1.1rem;
+    }
+
+    .timeline-dot {
+        left: calc(-1.15rem - 7px);
+        top: 1.2rem;
+    }
+
+    .cert-card {
+        padding: 1.15rem;
+    }
+
+    #projectTabs .nav-link {
+        font-size: 0.88rem;
+        padding: 0.45rem 1rem !important;
+    }
+
+    .copy-toast {
+        max-width: calc(100vw - 2rem);
+        text-align: center;
+        font-size: 0.82rem;
+        padding: 0.65rem 1rem;
+    }
+}
