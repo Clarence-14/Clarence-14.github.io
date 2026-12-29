@@ -224,7 +224,7 @@
                                 <span class="timeline-date">Jul 2025 – Present</span>
                             </div>
                             <ul class="timeline-list text-muted small mb-0">
-                                <li>Developed a comprehensive Property Management System with house inventory and
+                                <li>Developed a comprehensive Property Management System as my Final Year Project, encompassing house inventory and
                                     financial reconciliation modules.</li>
                                 <li>Engineered custom-coded PHP web solutions (avoiding standard CMS platforms) for
                                     optimized backend performance.</li>
@@ -329,8 +329,22 @@
                 <span class="text-primary fw-bold text-uppercase tracking-wider d-block mb-2">Showcase</span>
                 <h2 class="fw-extrabold text-dark mb-3">Recent Projects</h2>
                 <hr class="divider" />
+                <ul class="nav nav-pills justify-content-center gap-2 mt-4" id="projectTabs" role="tablist">
+                    <li class="nav-item" role="presentation">
+                        <button class="nav-link active px-4 py-2 fw-semibold" id="featured-tab" data-bs-toggle="pill"
+                            data-bs-target="#featured-projects" type="button" role="tab"
+                            aria-controls="featured-projects" aria-selected="true">Featured Projects</button>
+                    </li>
+                    <li class="nav-item" role="presentation">
+                        <button class="nav-link px-4 py-2 fw-semibold" id="mini-tab" data-bs-toggle="pill"
+                            data-bs-target="#mini-projects" type="button" role="tab"
+                            aria-controls="mini-projects" aria-selected="false">GitHub Pages Mini Projects</button>
+                    </li>
+                </ul>
             </div>
-            <div class="row g-4 justify-content-center mt-4">
+            <div class="tab-content mt-4" id="projectTabsContent">
+                <div class="tab-pane fade show active" id="featured-projects" role="tabpanel" aria-labelledby="featured-tab" tabindex="0">
+                    <div class="row g-4 justify-content-center">
                 <!-- Project 1 -->
                 <div class="col-lg-6 col-md-6 col-sm-12">
                     <div class="portfolio-item h-100">
@@ -409,10 +423,52 @@
                                 </div>
                             </div>
                             <div class="p-4">
-                                <h4 class="fw-bold h5 mb-2">Property Management System</h4>
-                                <p class="text-muted small mb-3">Comprehensive custom-coded PHP web application
+                                <h4 class="fw-bold h5 mb-2">Property Management System (Final Year Project)</h4>
+                                <p class="text-muted small mb-0">My Final Year Project: a comprehensive custom-coded PHP web application
                                     featuring house inventory tracking, financial reconciliation modules, and optimized
                                     backend performance.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                    </div>
+                </div>
+                <div class="tab-pane fade" id="mini-projects" role="tabpanel" aria-labelledby="mini-tab" tabindex="0">
+                    <div class="row g-4 justify-content-center">
+                        <!-- Mini Project 1: Media Booth -->
+                        <div class="col-lg-6 col-md-6 col-sm-12">
+                            <div class="portfolio-item h-100">
+                                <div class="portfolio-card-inner">
+                                    <div class="img-wrapper project-placeholder-banner d-flex align-items-center justify-content-center">
+                                        <div class="text-center text-white p-4">
+                                            <i class="fas fa-sliders-h fa-3x mb-2 opacity-90"></i>
+                                            <div class="fw-bold small text-uppercase tracking-wider">GitHub Pages Mini Project</div>
+                                        </div>
+                                    </div>
+                                    <div class="p-4">
+                                        <h4 class="fw-bold h5 mb-2">Media Booth</h4>
+                                        <p class="text-muted small mb-3">An interactive web utility hosted on GitHub Pages for media booth &amp; livestreaming operations.</p>
+                                        <a href="mediabooth.html" class="btn btn-outline-primary btn-sm rounded-pill px-3 fw-semibold">Open App <i class="fas fa-arrow-right ms-1"></i></a>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <!-- Mini Project 2: More on GitHub -->
+                        <div class="col-lg-6 col-md-6 col-sm-12">
+                            <div class="portfolio-item h-100">
+                                <div class="portfolio-card-inner">
+                                    <div class="img-wrapper project-placeholder-banner d-flex align-items-center justify-content-center">
+                                        <div class="text-center text-white p-4">
+                                            <i class="fab fa-github fa-3x mb-2 opacity-90"></i>
+                                            <div class="fw-bold small text-uppercase tracking-wider">Open Source &amp; Demos</div>
+                                        </div>
+                                    </div>
+                                    <div class="p-4">
+                                        <h4 class="fw-bold h5 mb-2">More GitHub Pages Demos</h4>
+                                        <p class="text-muted small mb-3">Explore additional frontend experiments, utilities, and mini projects published on my GitHub profile.</p>
+                                        <a href="https://github.com/Clarence-14?tab=repositories" target="_blank" class="btn btn-outline-primary btn-sm rounded-pill px-3 fw-semibold">Browse Repositories <i class="fas fa-external-link-alt ms-1"></i></a>
+                                    </div>
+                                </div>
                             </div>
                         </div>
                     </div>
