@@ -93,7 +93,7 @@ document.addEventListener('DOMContentLoaded', () => {
     // 5. Intersection Observer for Scroll Reveals (Fade Up animations)
     // Add reveal class to targets programmatically to keep HTML readable
     const revealTargets = document.querySelectorAll(
-        '.fade-up, .skill-card, .portfolio-item, .contact-form-card, .social-item-link, .page-section h2, .page-section hr.divider'
+        '.fade-up, .skill-card, .portfolio-item, .timeline-item, .cert-card, .contact-form-card, .social-item-link, .page-section h2, .page-section hr.divider'
     );
     
     // Setup initial state for target elements

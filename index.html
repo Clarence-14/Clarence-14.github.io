@@ -39,7 +39,7 @@
     <link rel="stylesheet" href="assets/css/style.css">
     <!-- Theme Flash Prevention Script -->
     <script>
-        (function() {
+        (function () {
             const savedTheme = localStorage.getItem('theme');
             const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
             const theme = savedTheme ? savedTheme : (prefersDark ? 'dark' : 'light');
@@ -55,7 +55,8 @@
         <div class="container">
             <a class="navbar-brand fw-bold me-auto" href="#home">Clarence K<span class="text-primary">.</span></a>
             <div class="d-flex align-items-center order-lg-last ms-2">
-                <button class="theme-toggle-btn" id="themeToggle" type="button" aria-label="Toggle light/dark theme" title="Toggle light/dark theme">
+                <button class="theme-toggle-btn" id="themeToggle" type="button" aria-label="Toggle light/dark theme"
+                    title="Toggle light/dark theme">
                     <i class="fas fa-moon theme-toggle-icon"></i>
                 </button>
                 <button class="navbar-toggler border-0 ms-2" type="button" data-bs-toggle="collapse"
@@ -68,7 +69,9 @@
                 <ul class="navbar-nav ms-auto py-4 py-lg-0">
                     <li class="nav-item"><a class="nav-link px-lg-3 py-2" href="#home">Home</a></li>
                     <li class="nav-item"><a class="nav-link px-lg-3 py-2" href="#about">About</a></li>
-                    <li class="nav-item"><a class="nav-link px-lg-3 py-2" href="#portfolio">Portfolio</a></li>
+                    <li class="nav-item"><a class="nav-link px-lg-3 py-2" href="#experience">Experience</a></li>
+                    <li class="nav-item"><a class="nav-link px-lg-3 py-2" href="#portfolio">Projects</a></li>
+                    <li class="nav-item"><a class="nav-link px-lg-3 py-2" href="#certifications">Certifications</a></li>
                     <li class="nav-item"><a class="nav-link px-lg-3 py-2" href="#contact">Contact</a></li>
                 </ul>
             </div>
@@ -80,19 +83,23 @@
         <div class="container px-4 px-lg-5">
             <div class="row align-items-center justify-content-between">
                 <div class="col-lg-6 col-12 text-center text-lg-start">
-                    <span
-                        class="subheading d-block mb-3 text-primary fw-bold text-uppercase tracking-wider fade-up">Hello,
-                        I am</span>
+                    <div class="availability-badge fade-up mb-3">
+                        <span class="status-dot"></span>
+                        <span>Open to Full-Stack &amp; IT Infrastructure Roles</span>
+                    </div>
                     <h1 class="display-3 fw-extrabold mb-3 fade-up delay-1">Clarence <span
                             class="text-gradient">Kinyanjui</span></h1>
-                    <h2 class="h4 fw-semibold text-dark mb-4 fade-up delay-2">Telecommunications Student & Web Developer
+                    <h2 class="h4 fw-semibold text-dark mb-4 fade-up delay-2">Full-Stack Developer &amp;
+                        Telecommunication &amp; IT Student
                     </h2>
-                    <p class="lead text-muted mb-5 fade-up delay-3">Passionate about building responsive, modern web
-                        applications, exploring advanced hardware systems, and designing local network infrastructure.
+                    <p class="lead text-muted mb-5 fade-up delay-3">Building custom PHP &amp; Python (Django) web
+                        applications, managing VPS &amp; cloud infrastructure, and leading audiovisual operations in
+                        Nairobi, Kenya.
                     </p>
                     <div class="fade-up delay-4 d-flex flex-wrap gap-3 justify-content-center justify-content-lg-start">
-                        <a class="btn btn-primary rounded-pill" href="#portfolio">View My Work</a>
-                        <a class="btn btn-outline-secondary rounded-pill" href="#contact">Contact Me</a>
+                        <a class="btn btn-primary rounded-pill" href="#portfolio">View Projects <i
+                                class="fas fa-arrow-right ms-2"></i></a>
+                        <a class="btn btn-outline-secondary rounded-pill" href="#contact">Get In Touch</a>
                     </div>
                 </div>
                 <div class="col-lg-5 col-12 d-none d-lg-block fade-up delay-3">
@@ -108,19 +115,19 @@
                             <div class="hero-dashboard-content">
                                 <span class="code-comment">// Developer Profile</span><br>
                                 <span class="code-keyword">const</span> developer = {<br>
-                                &nbsp;&nbsp;name: <span class="code-string">"Clarence K."</span>,<br>
-                                &nbsp;&nbsp;focus: <span class="code-string">"Web & Telecom"</span>,<br>
-                                &nbsp;&nbsp;skills: [<span class="code-string">"Frontend"</span>, <span
-                                    class="code-string">"Backend"</span>, <span
-                                    class="code-string">"Networking"</span>],<br>
-                                &nbsp;&nbsp;current: <span class="code-string">"Building premium web apps"</span><br>
+                                &nbsp;&nbsp;name: <span class="code-string">"Clarence N. Kinyanjui"</span>,<br>
+                                &nbsp;&nbsp;role: <span class="code-string">"Full-Stack &amp; Telecom IT"</span>,<br>
+                                &nbsp;&nbsp;stack: [<span class="code-string">"PHP"</span>, <span
+                                    class="code-string">"Django"</span>, <span class="code-string">"JS"</span>, <span
+                                    class="code-string">"OCI"</span>],<br>
+                                &nbsp;&nbsp;location: <span class="code-string">"Nairobi, Kenya"</span><br>
                                 };<br><br>
-                                <span class="code-comment">// Hardware & Embedded Systems</span><br>
-                                <span class="code-keyword">import</span> { Microprocessor, IoT } <span
-                                    class="code-keyword">from</span> <span class="code-string">'hardware'</span>;<br>
-                                <span class="code-keyword">const</span> sys = <span class="code-keyword">new</span>
-                                Microprocessor({ architecture: <span class="code-number">8086</span> });<br>
-                                sys.initialize();
+                                <span class="code-comment">// Infrastructure &amp; Hardware</span><br>
+                                <span class="code-keyword">import</span> { VPS, CiscoNet, ATEM } <span
+                                    class="code-keyword">from</span> <span class="code-string">'systems'</span>;<br>
+                                <span class="code-keyword">const</span> infra = <span class="code-keyword">new</span>
+                                CiscoNet({ ssl: <span class="code-keyword">true</span> });<br>
+                                infra.deploy();
                             </div>
                         </div>
                     </div>
@@ -140,55 +147,72 @@
                     <div class="row justify-content-center mt-5 mb-5 text-start">
                         <div class="col-md-6 mb-4 mb-md-0">
                             <p class="text-muted leading-relaxed">
-                                I am Clarence, a Telecommunications Engineering student and a Web Developer.
-                                I focus on building practical applications, exploring hardware systems, and expanding my
-                                knowledge in Artificial Intelligence.
-                                My coursework covers everything from microprocessors to advanced physics concepts.
+                                I am Clarence N. Kinyanjui, an enterprising BSc. Telecommunication &amp; Information
+                                Technology student at Kenyatta University and a Full-Stack Developer. I specialize in
+                                engineering custom-coded web solutions in PHP and Python (Django), avoiding bloated CMS
+                                platforms for optimized backend performance.
                             </p>
                         </div>
                         <div class="col-md-6">
                             <p class="text-muted leading-relaxed">
-                                Whether it's designing a clean interface, optimizing communication protocols, or
-                                integrating AI
-                                into future development, I am driven by
-                                curiosity and a commitment to continuous learning. Let's build something amazing
-                                together.
+                                Beyond software, I manage VPS and cPanel hosting environments, configure Cisco network
+                                infrastructure, and lead live audiovisual &amp; multi-display livestreaming operations.
+                                Fluent in English and Kiswahili (with basic French), I thrive on translating complex
+                                organizational needs into scalable technology.
                             </p>
                         </div>
                     </div>
 
                     <div class="row text-start mt-5">
                         <div class="col-lg-4 col-md-6 mb-4">
-                            <div class="skill-card glass-card">
+                            <div class="skill-card glass-card h-100">
                                 <div class="skill-icon-container">
-                                    <i class="fab fa-html5 fa-2x"></i>
+                                    <i class="fas fa-code fa-2x"></i>
                                 </div>
-                                <h4 class="fw-bold mb-3 h5">Frontend Dev</h4>
-                                <p class="text-muted small">Crafting clean layouts, responsive styles, and modern user
-                                    experiences.</p>
-
+                                <h4 class="fw-bold mb-3 h5">Web &amp; Digital Strategy</h4>
+                                <p class="text-muted small mb-3">Engineering responsive interfaces, custom backends, and
+                                    SEO-driven digital experiences.</p>
+                                <div class="tech-tags">
+                                    <span class="tech-pill">PHP</span>
+                                    <span class="tech-pill">Python (Django)</span>
+                                    <span class="tech-pill">JavaScript</span>
+                                    <span class="tech-pill">HTML/CSS</span>
+                                    <span class="tech-pill">Bootstrap</span>
+                                    <span class="tech-pill">SEO &amp; Analytics</span>
+                                </div>
                             </div>
                         </div>
                         <div class="col-lg-4 col-md-6 mb-4">
-                            <div class="skill-card glass-card">
+                            <div class="skill-card glass-card h-100">
                                 <div class="skill-icon-container">
-                                    <i class="fas fa-server fa-2x"></i>
+                                    <i class="fas fa-cloud fa-2x"></i>
                                 </div>
-                                <h4 class="fw-bold mb-3 h5">Backend & Systems</h4>
-                                <p class="text-muted small">Developing robust API endpoints, scripting, and secure data
-                                    storage schemas.</p>
-
+                                <h4 class="fw-bold mb-3 h5">IT Infrastructure &amp; Cloud</h4>
+                                <p class="text-muted small mb-3">Deploying and securing production servers, custom
+                                    domains, SSL, and enterprise networks.</p>
+                                <div class="tech-tags">
+                                    <span class="tech-pill">VPS Hosting</span>
+                                    <span class="tech-pill">cPanel</span>
+                                    <span class="tech-pill">Oracle Cloud (OCI)</span>
+                                    <span class="tech-pill">Cisco Networking</span>
+                                    <span class="tech-pill">Network Security</span>
+                                </div>
                             </div>
                         </div>
-                        <div class="col-lg-4 col-md-6 mb-4">
-                            <div class="skill-card glass-card">
+                        <div class="col-lg-4 col-md-12 mb-4">
+                            <div class="skill-card glass-card h-100">
                                 <div class="skill-icon-container">
-                                    <i class="fas fa-microchip fa-2x"></i>
+                                    <i class="fas fa-broadcast-tower fa-2x"></i>
                                 </div>
-                                <h4 class="fw-bold mb-3 h5">Tools & Hardware</h4>
-                                <p class="text-muted small">Configuring networking gear, assembly scripting, and
-                                    automation tools.</p>
-
+                                <h4 class="fw-bold mb-3 h5">Hardware &amp; AV Operations</h4>
+                                <p class="text-muted small mb-3">Directing livestreaming systems, signal distribution,
+                                    and microprocessor/hardware troubleshooting.</p>
+                                <div class="tech-tags">
+                                    <span class="tech-pill">ATEM Mini Switchers</span>
+                                    <span class="tech-pill">HDMI Multi-Display</span>
+                                    <span class="tech-pill">Microprocessors</span>
+                                    <span class="tech-pill">Fiber Optics</span>
+                                </div>
                             </div>
                         </div>
                     </div>
@@ -196,6 +220,132 @@
             </div>
         </div>
     </section>
+
+    <!-- Experience & Education Section -->
+    <section class="page-section" id="experience">
+        <div class="container px-4 px-lg-5">
+            <div class="text-center">
+                <span class="text-primary fw-bold text-uppercase tracking-wider d-block mb-2">Background</span>
+                <h2 class="fw-extrabold text-dark mb-3">Experience &amp; Education</h2>
+                <hr class="divider" />
+            </div>
+
+            <div class="row g-5 mt-4">
+                <!-- Work Experience Column -->
+                <div class="col-lg-7">
+                    <h3 class="h5 fw-bold text-dark mb-4 d-flex align-items-center gap-2">
+                        <span class="section-mini-icon"><i class="fas fa-briefcase"></i></span>
+                        Professional Experience
+                    </h3>
+                    <div class="timeline">
+                        <div class="timeline-item glass-card">
+                            <div class="timeline-dot"></div>
+                            <div class="d-flex flex-wrap justify-content-between align-items-start gap-2 mb-2">
+                                <div>
+                                    <h4 class="h6 fw-bold text-dark mb-1">Freelance Full-Stack Web Developer</h4>
+                                    <div class="text-primary small fw-semibold">Independent Projects</div>
+                                </div>
+                                <span class="timeline-date">Jul 2025 – Present</span>
+                            </div>
+                            <ul class="timeline-list text-muted small mb-0">
+                                <li>Developed a comprehensive Property Management System with house inventory and
+                                    financial reconciliation modules.</li>
+                                <li>Engineered custom-coded PHP web solutions (avoiding standard CMS platforms) for
+                                    optimized backend performance.</li>
+                                <li>Configured VPS and cPanel hosting environments, managing custom domains and SSL
+                                    integrations.</li>
+                            </ul>
+                        </div>
+
+                        <div class="timeline-item glass-card">
+                            <div class="timeline-dot"></div>
+                            <div class="d-flex flex-wrap justify-content-between align-items-start gap-2 mb-2">
+                                <div>
+                                    <h4 class="h6 fw-bold text-dark mb-1">ICT Attaché</h4>
+                                    <div class="text-primary small fw-semibold">PCEA Sukari Parish</div>
+                                </div>
+                                <span class="timeline-date">May 2025 – Aug 2025</span>
+                            </div>
+                            <ul class="timeline-list text-muted small mb-0">
+                                <li>Provided dedicated IT and technical support for parish administration and staff.
+                                </li>
+                                <li>Assisted in maintaining and troubleshooting local network infrastructure and
+                                    computer hardware.</li>
+                            </ul>
+                        </div>
+
+                        <div class="timeline-item glass-card">
+                            <div class="timeline-dot"></div>
+                            <div class="d-flex flex-wrap justify-content-between align-items-start gap-2 mb-2">
+                                <div>
+                                    <h4 class="h6 fw-bold text-dark mb-1">Volunteer Media Lead &amp; Livestreaming
+                                        Operations</h4>
+                                    <div class="text-primary small fw-semibold">PCEA Miracle Church</div>
+                                </div>
+                                <span class="timeline-date">Sep 2024 – Present</span>
+                            </div>
+                            <ul class="timeline-list text-muted small mb-0">
+                                <li>Direct professional audiovisual and media systems, including ATEM Mini switchers and
+                                    HDMI multi-display signal distribution.</li>
+                                <li>Systematically troubleshoot and resolve complex hardware integrations in fast-paced
+                                    live environments.</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Education & Languages Column -->
+                <div class="col-lg-5">
+                    <h3 class="h5 fw-bold text-dark mb-4 d-flex align-items-center gap-2">
+                        <span class="section-mini-icon"><i class="fas fa-graduation-cap"></i></span>
+                        Education
+                    </h3>
+                    <div class="timeline mb-5">
+                        <div class="timeline-item glass-card">
+                            <div class="timeline-dot"></div>
+                            <div class="d-flex flex-wrap justify-content-between align-items-start gap-2 mb-2">
+                                <div>
+                                    <h4 class="h6 fw-bold text-dark mb-1">BSc. Telecommunication &amp; Information
+                                        Technology</h4>
+                                    <div class="text-primary small fw-semibold">Kenyatta University</div>
+                                </div>
+                                <span class="timeline-date">2022 – 2027</span>
+                            </div>
+                            <p class="text-muted small mb-2">Coursework Completed (Tentative Graduation: July 2027)</p>
+                            <p class="text-muted small mb-0"><strong>Key Coursework:</strong> Advanced physics (masers,
+                                lasers, fiber optics), microprocessor architectures, and technical laboratory
+                                practicals.</p>
+                        </div>
+
+                        <div class="timeline-item glass-card">
+                            <div class="timeline-dot"></div>
+                            <div class="d-flex flex-wrap justify-content-between align-items-start gap-2 mb-1">
+                                <div>
+                                    <h4 class="h6 fw-bold text-dark mb-1">KCSE (Grade: A-)</h4>
+                                    <div class="text-primary small fw-semibold">Mang'u High School</div>
+                                </div>
+                                <span class="timeline-date">2018 – 2022</span>
+                            </div>
+                            <p class="text-muted small mb-0">Winner of Mang'u High Interclass Football Competition.</p>
+                        </div>
+                    </div>
+
+                    <h3 class="h5 fw-bold text-dark mb-3 d-flex align-items-center gap-2">
+                        <span class="section-mini-icon"><i class="fas fa-language"></i></span>
+                        Languages
+                    </h3>
+                    <div class="glass-card p-4 rounded-4">
+                        <div class="d-flex flex-wrap gap-2">
+                            <span class="tech-pill">English <small class="opacity-75">(Fluent)</small></span>
+                            <span class="tech-pill">Kiswahili <small class="opacity-75">(Fluent)</small></span>
+                            <span class="tech-pill">French <small class="opacity-75">(Basic)</small></span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
     <!-- Portfolio Section -->
     <section class="page-section bg-light" id="portfolio">
         <div class="container px-4 px-lg-5">
@@ -206,7 +356,7 @@
             </div>
             <div class="row g-4 justify-content-center mt-4">
                 <!-- Project 1 -->
-                <div class="col-lg-4 col-md-6 col-sm-12">
+                <div class="col-lg-6 col-md-6 col-sm-12">
                     <div class="portfolio-item h-100">
                         <div class="portfolio-card-inner">
                             <div class="img-wrapper">
@@ -221,14 +371,19 @@
                             <div class="p-4">
                                 <h4 class="fw-bold h5 mb-2">PCEA Miracle Church</h4>
                                 <p class="text-muted small mb-3">A responsive, modern website designed for a community
-                                    church, providing essential information and an engaging digital presence.</p>
-
+                                    church, providing essential information, livestreaming integration, and an engaging
+                                    digital presence.</p>
+                                <div class="tech-tags">
+                                    <span class="tech-pill">PHP</span>
+                                    <span class="tech-pill">Bootstrap</span>
+                                    <span class="tech-pill">cPanel</span>
+                                </div>
                             </div>
                         </div>
                     </div>
                 </div>
                 <!-- Project 2 -->
-                <div class="col-lg-4 col-md-6 col-sm-12">
+                <div class="col-lg-6 col-md-6 col-sm-12">
                     <div class="portfolio-item h-100">
                         <div class="portfolio-card-inner">
                             <div class="img-wrapper">
@@ -243,15 +398,19 @@
                             <div class="p-4">
                                 <h4 class="fw-bold h5 mb-2">Linknet Systems</h4>
                                 <p class="text-muted small mb-3">A professional corporate site for an IT and
-                                    telecommunications provider, featuring service listings and a sleek user interface.
-                                </p>
-
+                                    telecommunications provider, featuring service listings, SEO optimization, and a
+                                    sleek user interface.</p>
+                                <div class="tech-tags">
+                                    <span class="tech-pill">Custom Web</span>
+                                    <span class="tech-pill">JavaScript</span>
+                                    <span class="tech-pill">SEO</span>
+                                </div>
                             </div>
                         </div>
                     </div>
                 </div>
                 <!-- Project 3 -->
-                <div class="col-lg-4 col-md-6 col-sm-12">
+                <div class="col-lg-6 col-md-6 col-sm-12">
                     <div class="portfolio-item h-100">
                         <div class="portfolio-card-inner">
                             <div class="img-wrapper">
@@ -267,9 +426,109 @@
                                 <h4 class="fw-bold h5 mb-2">PCEA Mwihoko Parish</h4>
                                 <p class="text-muted small mb-3">A welcoming community site for PCEA Mwihoko Parish,
                                     keeping members connected with news, events, and updates.</p>
-
+                                <div class="tech-tags">
+                                    <span class="tech-pill">HTML/CSS</span>
+                                    <span class="tech-pill">Bootstrap</span>
+                                    <span class="tech-pill">SSL &amp; Hosting</span>
+                                </div>
                             </div>
                         </div>
+                    </div>
+                </div>
+                <!-- Project 4: Property Management System -->
+                <div class="col-lg-6 col-md-6 col-sm-12">
+                    <div class="portfolio-item h-100">
+                        <div class="portfolio-card-inner">
+                            <div
+                                class="img-wrapper project-placeholder-banner d-flex align-items-center justify-content-center">
+                                <div class="text-center text-white p-4">
+                                    <i class="fas fa-building fa-3x mb-2 opacity-90"></i>
+                                    <div class="fw-bold small text-uppercase tracking-wider">Custom Full-Stack System
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="p-4">
+                                <h4 class="fw-bold h5 mb-2">Property Management System</h4>
+                                <p class="text-muted small mb-3">Comprehensive custom-coded PHP web application
+                                    featuring house inventory tracking, financial reconciliation modules, and optimized
+                                    backend performance.</p>
+                                <div class="tech-tags">
+                                    <span class="tech-pill">Custom PHP</span>
+                                    <span class="tech-pill">MySQL</span>
+                                    <span class="tech-pill">VPS &amp; cPanel</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Certifications & Training Section -->
+    <section class="page-section" id="certifications">
+        <div class="container px-4 px-lg-5">
+            <div class="text-center">
+                <span class="text-primary fw-bold text-uppercase tracking-wider d-block mb-2">Credentials</span>
+                <h2 class="fw-extrabold text-dark mb-3">Certifications &amp; Training</h2>
+                <hr class="divider" />
+            </div>
+
+            <div class="row g-4 mt-4">
+                <div class="col-lg-3 col-md-6">
+                    <div class="cert-card glass-card h-100">
+                        <div class="cert-icon"><i class="fas fa-cloud"></i></div>
+                        <h4 class="h6 fw-bold text-dark mb-1">OCI 2025 Certified AI Foundations Associate</h4>
+                        <div class="text-primary small fw-semibold">Oracle</div>
+                    </div>
+                </div>
+                <div class="col-lg-3 col-md-6">
+                    <div class="cert-card glass-card h-100">
+                        <div class="cert-icon"><i class="fab fa-google"></i></div>
+                        <h4 class="h6 fw-bold text-dark mb-1">Google AI Professional Certificate</h4>
+                        <div class="text-primary small fw-semibold">Coursera</div>
+                    </div>
+                </div>
+                <div class="col-lg-3 col-md-6">
+                    <div class="cert-card glass-card h-100">
+                        <div class="cert-icon"><i class="fas fa-laptop-code"></i></div>
+                        <h4 class="h6 fw-bold text-dark mb-1">Full Stack Software Development</h4>
+                        <div class="text-primary small fw-semibold">eMobilis Technology Training Institute</div>
+                    </div>
+                </div>
+                <div class="col-lg-3 col-md-6">
+                    <div class="cert-card glass-card h-100">
+                        <div class="cert-icon"><i class="fas fa-shield-alt"></i></div>
+                        <h4 class="h6 fw-bold text-dark mb-1">Data Protection</h4>
+                        <div class="text-primary small fw-semibold">CIPIT – Strathmore University</div>
+                    </div>
+                </div>
+                <div class="col-lg-3 col-md-6">
+                    <div class="cert-card glass-card h-100">
+                        <div class="cert-icon"><i class="fas fa-network-wired"></i></div>
+                        <h4 class="h6 fw-bold text-dark mb-1">CCNA 1</h4>
+                        <div class="text-primary small fw-semibold">Cisco Networking Academy</div>
+                    </div>
+                </div>
+                <div class="col-lg-3 col-md-6">
+                    <div class="cert-card glass-card h-100">
+                        <div class="cert-icon"><i class="fas fa-lock"></i></div>
+                        <h4 class="h6 fw-bold text-dark mb-1">Network Security</h4>
+                        <div class="text-primary small fw-semibold">Cisco Networking Academy</div>
+                    </div>
+                </div>
+                <div class="col-lg-3 col-md-6">
+                    <div class="cert-card glass-card h-100">
+                        <div class="cert-icon"><i class="fas fa-user-shield"></i></div>
+                        <h4 class="h6 fw-bold text-dark mb-1">Introduction to Cybersecurity</h4>
+                        <div class="text-primary small fw-semibold">Cisco Networking Academy</div>
+                    </div>
+                </div>
+                <div class="col-lg-3 col-md-6">
+                    <div class="cert-card glass-card h-100">
+                        <div class="cert-icon"><i class="fas fa-desktop"></i></div>
+                        <h4 class="h6 fw-bold text-dark mb-1">IT Essentials</h4>
+                        <div class="text-primary small fw-semibold">Cisco Networking Academy</div>
                     </div>
                 </div>
             </div>
@@ -319,10 +578,20 @@
                                 <div class="social-subtitle">thisisclarence1@gmail.com</div>
                             </div>
                         </a>
+                        <a href="tel:+254700048750" class="social-item-link" aria-label="Phone">
+                            <div class="social-glass-box glass-card">
+                                <div class="icon-container">
+                                    <i class="fas fa-phone fa-xl"></i>
+                                </div>
+                                <div class="social-title">Phone</div>
+                                <div class="social-subtitle">+254 700 048 750</div>
+                            </div>
+                        </a>
 
                     </div>
 
-                    <div class="glass-card p-4 rounded-4 mt-4 d-flex align-items-center justify-content-center gap-3 max-w-sm mx-auto">
+                    <div
+                        class="glass-card p-4 rounded-4 mt-4 d-flex align-items-center justify-content-center gap-3 max-w-sm mx-auto">
                         <div class="bg-primary text-white rounded-circle d-flex align-items-center justify-content-center"
                             style="width: 50px; height: 50px;">
                             <i class="fas fa-map-marker-alt"></i>
