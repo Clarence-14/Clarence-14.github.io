@@ -143,5 +143,104 @@ document.addEventListener('DOMContentLoaded', () => {
         }
     });
 
+    // 6. Scroll Progress Bar
+    const scrollProgress = document.getElementById('scrollProgress');
+    if (scrollProgress) {
+        const updateScrollProgress = () => {
+            const scrollTop = window.scrollY;
+            const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+            const progress = docHeight > 0 ? (scrollTop / docHeight) * 100 : 0;
+            scrollProgress.style.width = `${Math.min(100, Math.max(0, progress))}%`;
+        };
+        window.addEventListener('scroll', updateScrollProgress, { passive: true });
+        updateScrollProgress();
+    }
+
+    // 7. Hero Role Typing Effect
+    const typedRoleEl = document.getElementById('typedRole');
+    const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (typedRoleEl && !prefersReducedMotion) {
+        const roles = [
+            'Full-Stack Developer',
+            'Telecommunication & IT Student',
+            'Cloud & Network Enthusiast',
+            'Audiovisual Operations Lead'
+        ];
+        let roleIndex = 0;
+        let charIndex = roles[0].length;
+        let isDeleting = true;
+
+        const typeLoop = () => {
+            const currentRole = roles[roleIndex];
+            if (isDeleting) {
+                charIndex--;
+                typedRoleEl.textContent = currentRole.substring(0, charIndex);
+                if (charIndex === 0) {
+                    isDeleting = false;
+                    roleIndex = (roleIndex + 1) % roles.length;
+                    setTimeout(typeLoop, 350);
+                    return;
+                }
+                setTimeout(typeLoop, 40);
+            } else {
+                charIndex++;
+                typedRoleEl.textContent = currentRole.substring(0, charIndex);
+                if (charIndex === currentRole.length) {
+                    isDeleting = true;
+                    setTimeout(typeLoop, 2200);
+                    return;
+                }
+                setTimeout(typeLoop, 70);
+            }
+        };
+        setTimeout(typeLoop, 2200);
+    }
+
+    // 8. Interactive 3D Tilt on Cards (Desktop)
+    if (!prefersReducedMotion && window.matchMedia('(hover: hover)').matches) {
+        const tiltCards = document.querySelectorAll('.skill-card, .portfolio-card-inner, .cert-card');
+        tiltCards.forEach(card => {
+            card.addEventListener('mousemove', (e) => {
+                const rect = card.getBoundingClientRect();
+                const x = e.clientX - rect.left;
+                const y = e.clientY - rect.top;
+                const rotateX = ((y / rect.height) - 0.5) * -6;
+                const rotateY = ((x / rect.width) - 0.5) * 6;
+                card.style.transform = `perspective(800px) rotateX(${rotateX}deg) rotateY(${rotateY}deg) translateY(-4px)`;
+            });
+            card.addEventListener('mouseleave', () => {
+                card.style.transform = '';
+            });
+        });
+    }
+
+    // 9. Click-to-Copy Email & Phone with Toast
+    const copyToast = document.getElementById('copyToast');
+    const copyToastText = document.getElementById('copyToastText');
+    let toastTimer;
+
+    const showToast = (message) => {
+        if (!copyToast || !copyToastText) return;
+        copyToastText.textContent = message;
+        copyToast.classList.add('show');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => {
+            copyToast.classList.remove('show');
+        }, 2500);
+    };
+
+    const copyLinks = document.querySelectorAll('a[href^="mailto:"], a[href^="tel:"]');
+    copyLinks.forEach(link => {
+        link.addEventListener('click', () => {
+            const href = link.getAttribute('href');
+            const value = href.replace(/^(mailto:|tel:)/, '');
+            if (navigator.clipboard && navigator.clipboard.writeText) {
+                navigator.clipboard.writeText(value).then(() => {
+                    showToast(`Copied ${value} to clipboard!`);
+                }).catch(() => {});
+            }
+        });
+    });
+
 });
 
